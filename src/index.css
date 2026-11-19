@@ -980,6 +980,14 @@ button {
   animation: download-menu-reveal 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* On phones the trigger sits at the left of its row, so a centred panel would overflow the screen edge. */
+@media (max-width: 520px) {
+  .release-download-menu__panel {
+    left: 0;
+    margin-left: 0;
+  }
+}
+
 .release-download-menu__panel > button,
 .release-download-menu__panel > a {
   width: 100%;
@@ -1138,6 +1146,25 @@ button {
   font-size: 15px;
   font-weight: 300;
   line-height: 1.7;
+}
+
+.release-modal__description a {
+  color: #f2f0f6;
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 240, 246, 0.35);
+  text-underline-offset: 3px;
+}
+
+.release-modal__description a:hover {
+  text-decoration-color: #f2f0f6;
+}
+
+.release-modal__description code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(242, 240, 246, 0.08);
+  color: #f2f0f6;
+  font-size: 0.9em;
 }
 
 /* Release details dialog ------------------------------------------- */

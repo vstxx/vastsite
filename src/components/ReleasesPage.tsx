@@ -35,7 +35,18 @@ type PendingDownload = {
 const DISCORD_URL = 'https://discord.gg/QmQ54MArrB';
 const MICROSOFT_STORE_URL = 'https://apps.microsoft.com/detail/9MTWRJCKMDTX?hl=neutral&gl=PL&ocid=pdpshare';
 
+const LINUX_GUIDE_URL = 'https://docs.vastbrowser.com/get-started/installation-and-updates/#linux-appimage';
+
 const isLegacy = (release: Release) => (release.channel ?? '').trim().toLowerCase() === 'legacy';
+const isAppImage = (asset: ReleaseFile) => /\.appimage$/i.test(asset.file);
+const releasePlatforms = (release: Release) => (release.files.some(isAppImage) ? 'Windows · Linux' : 'Windows');
+
+// Desktop Linux only: Android and ChromeOS report Linux too but cannot run an AppImage directly.
+const detectLinuxDesktop = () => {
+  if (typeof navigator === 'undefined') return false;
+  const agent = navigator.userAgent;
+  return /Linux|X11/i.test(agent) && !/Android|CrOS/i.test(agent);
+};
 
 export default function ReleasesPage() {
   const [releases, setReleases] = useState<Release[]>([]);
@@ -45,6 +56,7 @@ export default function ReleasesPage() {
   const [expandedChangelog, setExpandedChangelog] = useState(false);
   const [showLegacy, setShowLegacy] = useState(false);
   const [openDownloadMenu, setOpenDownloadMenu] = useState<string | null>(null);
+  const [onLinux] = useState(detectLinuxDesktop);
 
   useEffect(() => {
     document.title = 'Vast Browser';
@@ -129,8 +141,12 @@ export default function ReleasesPage() {
   const renderRelease = (release: Release) => {
     const portable = release.files.find((asset) => /portable/i.test(`${asset.label} ${asset.file}`));
     const updater = release.files.find((asset) => /updater/i.test(asset.file));
+    const linux = release.files.find(isAppImage);
     const installer = release.files.find((asset) => /installer|setup/i.test(`${asset.label} ${asset.file}`))
-      ?? release.files.find((asset) => !/portable|updater/i.test(`${asset.label} ${asset.file}`));
+      ?? release.files.find((asset) => !isAppImage(asset) && !/portable|updater/i.test(`${asset.label} ${asset.file}`));
+    // Linux visitors get the AppImage from the main button; everyone else keeps the Windows installer.
+    const linuxFirst = onLinux && Boolean(linux);
+    const primary = linuxFirst ? linux : installer;
     const isCurrentRelease = release === officialReleases[0];
     const menuId = `download-menu-${release.version.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 
@@ -144,11 +160,11 @@ export default function ReleasesPage() {
       </div>
 
       <div className="release__files">
-        {installer && (
+        {primary && (
           <button
             className={`button release-download-main${isCurrentRelease ? ' button--primary' : ''}`}
             type="button"
-            onClick={() => startDownload(release, installer)}
+            onClick={() => startDownload(release, primary)}
           >
             <Download className="button__icon button__icon--drop" aria-hidden="true" />
             <span>Download</span>
@@ -169,10 +185,16 @@ export default function ReleasesPage() {
 
           {openDownloadMenu === release.version && (
             <div className="release-download-menu__panel" id={menuId} role="menu" aria-label={`Download Vast ${release.version}`}>
+              {linux && linuxFirst && (
+                <button type="button" role="menuitem" onClick={() => startDownload(release, linux)}>
+                  <Download aria-hidden="true" />
+                  <span><strong>Download for Linux <em>(Recommended)</em></strong><small>{linux.size ? `AppImage · ${linux.size}` : 'Linux AppImage'}</small></span>
+                </button>
+              )}
               {installer && (
                 <button type="button" role="menuitem" onClick={() => startDownload(release, installer)}>
                   <Download aria-hidden="true" />
-                  <span><strong>Download Installer <em>(Recommended)</em></strong><small>{installer.size ?? 'Windows installer'}</small></span>
+                  <span><strong>Download Installer {!linuxFirst && <em>(Recommended)</em>}</strong><small>{installer.size ?? 'Windows installer'}</small></span>
                 </button>
               )}
               {portable && (
@@ -187,7 +209,13 @@ export default function ReleasesPage() {
                   <span><strong>Download Updater</strong><small>Existing direct installs only — not Store or Portable</small></span>
                 </button>
               )}
-              {isCurrentRelease && (
+              {linux && !linuxFirst && (
+                <button type="button" role="menuitem" onClick={() => startDownload(release, linux)}>
+                  <Download aria-hidden="true" />
+                  <span><strong>Download for Linux</strong><small>{linux.size ? `AppImage · ${linux.size}` : 'Linux AppImage'}</small></span>
+                </button>
+              )}
+              {isCurrentRelease && !linuxFirst && (
                 <a href={MICROSOFT_STORE_URL} role="menuitem" target="_blank" rel="noreferrer">
                   <ShoppingBag aria-hidden="true" />
                   <span><strong>Microsoft Store</strong><small>Store-managed updates; available version may differ</small></span>
@@ -271,7 +299,7 @@ export default function ReleasesPage() {
                 <p className="release-modal__meta">
                   {selectedRelease.channel && <span className="release-modal__tag">{selectedRelease.channel}</span>}
                   <time dateTime={selectedRelease.date}>{selectedRelease.date}</time>
-                  <span>Windows</span>
+                  <span>{releasePlatforms(selectedRelease)}</span>
                   {selectedRelease.files[0]?.size && <span>{selectedRelease.files[0].size}</span>}
                 </p>
                 {selectedRelease.description && <p className="release-modal__description">{selectedRelease.description}</p>}
@@ -354,6 +382,11 @@ export default function ReleasesPage() {
             <h2 id="download-notice-title">Your download has started.</h2>
             {/updater/i.test(pendingDownload.asset.file) && (
               <p className="release-modal__description">Use this updater only for an existing direct installation. Microsoft Store/MSIX updates through Store; Portable uses the newer Portable executable.</p>
+            )}
+            {isAppImage(pendingDownload.asset) && (
+              <p className="release-modal__description">
+                Make the AppImage executable (<code>chmod +x</code>) or open it with Gear Lever. Vast then updates itself in place. <a href={LINUX_GUIDE_URL} target="_blank" rel="noreferrer">Linux installation guide</a>
+              </p>
             )}
             <p id="download-notice-description" className="release-modal__description">
               If you find a bug or something does not feel right, please tell us on Discord. Your reports help us make every release more stable.

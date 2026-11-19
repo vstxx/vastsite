@@ -1,10 +1,98 @@
 {
   "releases": [
     {
+      "version": "0.6.0",
+      "previousVersion": "0.5.5",
+      "date": "2026-11-19",
+      "channel": "Official",
+      "description": "Vast 0.6.0 comes to Linux, updates the browser engine with the latest security fixes, and makes the installer much smaller.",
+      "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v0.6.0",
+      "documentationUrl": "https://docs.vastbrowser.com/releases/0-6-0/",
+      "changelog": [
+        {
+          "title": "What's new",
+          "items": [
+            "Vast for Linux: a 64-bit AppImage that runs on recent distributions without FUSE 2 and updates itself in place.",
+            "Security update of the browser engine: patched Electron 45.3.4 with Chromium 156.0.8078.100 and the upstream fixes for Chromium, V8, ANGLE, Dawn and Skia.",
+            "Video & Audio is a separate download, so the Windows installer shrinks from 311 MiB to 109 MiB. Download & Install fetches the signed module once and verifies it.",
+            "Translator for Vast is available in the Extensions Hub: translate pages, selections and words on your device, offline after a one-time model download.",
+            "History: remove a single page, every page from a site, the current search results or a time range, and undo each deletion.",
+            "Command palette: accent-insensitive multi-word search across all history and bookmarks, @tabs, @history, @bookmarks, @notes and > scopes, and Shift+Delete to remove a history entry.",
+            "A Motion setting with Off, Standard and Enhanced levels, and Notes panels you can hide to give the editor the full width."
+          ]
+        },
+        {
+          "title": "Improvements and fixes",
+          "items": [
+            "The address bar again updates when you follow a link or go back or forward (a regression in 0.5.5).",
+            "Onboarding appears only once, with a Skip setup link and Settings > Data > Run setup again.",
+            "Extension entries in the Chromium right-click menu appear in Vast's page menu, and iCloud Passwords no longer leaves its AutoFill box stuck next to login fields.",
+            "Standard fingerprinting protection reports your real CPU core count, so sites that split work across workers run faster. Strict and Maximum still hide it."
+          ]
+        },
+        {
+          "title": "Important upgrade information",
+          "items": [
+            "Direct installations on 0.4.3 or later, including 0.5.0 and 0.5.5, update automatically through the stable update channel. Users on 0.4.2 must run the 0.6.0 setup installer or standalone updater once; their browser profile is preserved.",
+            "If you use Video & Audio, open it once after the update and choose Download & Install. Your jobs, settings and media are kept.",
+            "Portable users should download the new Portable executable. Linux AppImages update themselves when Vast can write to the AppImage and its folder. Microsoft Store uses a separate release and update process; it still offers 0.5.5."
+          ]
+        },
+        {
+          "title": "Known limitations",
+          "items": [
+            "On Linux, Vast uses the standard Electron runtime: the patched runtime that gives extensions such as password managers full Chrome Web Store compatibility is Windows-only for now, and Video & Audio is not available.",
+            "Manifest V2 extensions that block web requests stay installed but are not loaded on the current browser engine. Adblocker for Vast is not affected. Extensions are unavailable in private or ephemeral workspaces.",
+            "Extension and external password-manager compatibility varies. Basic password-manager canaries passed, but this is not a universal compatibility certification."
+          ]
+        }
+      ],
+      "notes": [
+        "Direct installer, Portable executable, and standalone updater are intentionally unsigned. Windows may show Unknown publisher or SmartScreen warnings, and Microsoft Defender may hold the first launch for up to a minute while it scans it. Verify the published SHA-256 checksum before running an executable.",
+        "The Linux AppImage needs no installation: make it executable or open it with Gear Lever. The documentation explains menu integration, updates and the Ubuntu 24.04 sandbox setting.",
+        "The 0.4.2 updater handoff is unreliable. If you use 0.4.2, close Vast and manually run the 0.6.0 setup installer or standalone updater once. Direct 0.4.3 and later installations update automatically through stable-v2.",
+        "Portable installations require the new Portable executable. Microsoft Store uses a separate package, profile, certification, and update channel; Vast 0.6.0 is not in Microsoft Store yet, which continues to offer 0.5.5."
+      ],
+      "files": [
+        {
+          "label": "Download installer",
+          "file": "Vast-Setup-0.6.0.exe",
+          "size": "108.60 MiB",
+          "bytes": 113870861,
+          "sha256": "9491e028f5e99d4c5c18cdaa2c5b985732b63a17da04c57302bc377341d57d48",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v0.6.0/Vast-Setup-0.6.0.exe"
+        },
+        {
+          "label": "Download portable",
+          "file": "Vast-0.6.0-Portable.exe",
+          "size": "98.61 MiB",
+          "bytes": 103401484,
+          "sha256": "0e2ea9fae13efe3ae35725016ef301650dde07b1bc55c480df8dd5ae6261cc47",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v0.6.0/Vast-0.6.0-Portable.exe"
+        },
+        {
+          "label": "Download updater",
+          "file": "VastUpdater-0.6.0.exe",
+          "size": "33.49 MiB",
+          "bytes": 35119106,
+          "sha256": "5db3138ac291d62e97034c45c7851d6be868cc6c67d2bc76d7b9c7ef982ce2a1",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v0.6.0/VastUpdater-0.6.0.exe"
+        },
+        {
+          "label": "Download for Linux",
+          "file": "Vast-0.6.0-x86_64.AppImage",
+          "size": "115.09 MiB",
+          "bytes": 120684204,
+          "sha256": "8c67b9dbca2b9fec33ff388a83c81eaf355c0edc3470d3466499ab712025b137",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v0.6.0/Vast-0.6.0-x86_64.AppImage"
+        }
+      ]
+    },
+    {
       "version": "0.5.5",
       "previousVersion": "0.5.0",
       "date": "2026-10-24",
-      "channel": "Official",
+      "channel": "Legacy",
       "description": "Vast 0.5.5 brings Chrome Web Store browsing, Visual Profiles, calling-app permissions, and a newer browser engine.",
       "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v0.5.5",
       "documentationUrl": "https://docs.vastbrowser.com/releases/0-5-5/",
