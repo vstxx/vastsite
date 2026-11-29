@@ -209,13 +209,13 @@ test('routes to local releases and the complete legal policy set', async () => {
   assert.match(legal, /No separate legal email address is asserted here/);
   const releaseManifest = JSON.parse(manifest);
   const [currentRelease, previousRelease] = releaseManifest.releases;
-  assert.equal(currentRelease.version, '0.6.0');
+  assert.equal(currentRelease.version, '1.1.0');
   assert.equal(currentRelease.channel, 'Official');
-  assert.equal(currentRelease.previousVersion, '0.5.5');
+  assert.equal(currentRelease.previousVersion, '0.6.0');
   assert.ok(Date.parse(currentRelease.date) > Date.parse(previousRelease.date));
-  assert.equal(currentRelease.date, '2026-11-19');
-  assert.equal(currentRelease.releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v0.6.0');
-  assert.equal(currentRelease.documentationUrl, 'https://docs.vastbrowser.com/releases/0-6-0/');
+  assert.equal(currentRelease.date, '2026-11-29');
+  assert.equal(currentRelease.releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v1.1.0');
+  assert.equal(currentRelease.documentationUrl, 'https://docs.vastbrowser.com/releases/1-1-0/');
   assert.deepEqual(currentRelease.changelog.map((section) => section.title), [
     "What's new", 'Improvements and fixes', 'Important upgrade information', 'Known limitations',
   ]);
@@ -225,44 +225,46 @@ test('routes to local releases and the complete legal policy set', async () => {
   assert.match(currentRelease.notes.join(' '), /AppImage/);
   assert.match(currentRelease.changelog.flatMap((section) => section.items).join(' '), /Linux/);
   assert.match(currentRelease.changelog.flatMap((section) => section.items).join(' '), /Electron 45\.3\.4/);
-  assert.match(currentRelease.changelog.flatMap((section) => section.items).join(' '), /Download & Install/);
-  assert.equal(previousRelease.version, '0.5.5');
+  assert.match(currentRelease.changelog.flatMap((section) => section.items).join(' '), /password manager/i);
+  assert.equal(previousRelease.version, '0.6.0');
   assert.equal(previousRelease.channel, 'Legacy');
-  assert.match(previousRelease.notes.join(' '), /0\.5\.4 was withdrawn/);
-  assert.equal(previousRelease.files[0].url, 'https://github.com/vstxx/vast-public/releases/download/v0.5.5/Vast-Setup-0.5.5.exe');
+  assert.equal(previousRelease.files[0].url, 'https://github.com/vstxx/vast-public/releases/download/v0.6.0/Vast-Setup-0.6.0.exe');
+  assert.equal(releaseManifest.releases[2].version, '0.5.5');
+  assert.equal(releaseManifest.releases[2].channel, 'Legacy');
+  assert.match(releaseManifest.releases[2].notes.join(' '), /0\.5\.4 was withdrawn/);
   // Withdrawn releases are never offered.
   assert.ok(releaseManifest.releases.every((release) => release.version !== '0.4.0' && release.version !== '0.5.4'));
   // Exactly one release is current.
   assert.equal(releaseManifest.releases.filter((release) => release.channel === 'Official').length, 1);
-  assert.equal(releaseManifest.releases[2].version, '0.5.0');
-  assert.equal(releaseManifest.releases[2].channel, 'Legacy');
-  assert.equal(releaseManifest.releases[2].files[0].url, 'https://github.com/vstxx/vast-public/releases/download/v0.5.0/Vast-Setup-0.5.0.exe');
-  assert.equal(releaseManifest.releases[3].version, '0.4.3');
+  assert.equal(releaseManifest.releases[3].version, '0.5.0');
   assert.equal(releaseManifest.releases[3].channel, 'Legacy');
+  assert.equal(releaseManifest.releases[3].files[0].url, 'https://github.com/vstxx/vast-public/releases/download/v0.5.0/Vast-Setup-0.5.0.exe');
+  assert.equal(releaseManifest.releases[4].version, '0.4.3');
+  assert.equal(releaseManifest.releases[4].channel, 'Legacy');
   const expectedAssets = [
-    ['Vast-Setup-0.6.0.exe', 113870861, '9491e028f5e99d4c5c18cdaa2c5b985732b63a17da04c57302bc377341d57d48'],
-    ['Vast-0.6.0-Portable.exe', 103401484, '0e2ea9fae13efe3ae35725016ef301650dde07b1bc55c480df8dd5ae6261cc47'],
-    ['VastUpdater-0.6.0.exe', 35119106, '5db3138ac291d62e97034c45c7851d6be868cc6c67d2bc76d7b9c7ef982ce2a1'],
-    ['Vast-0.6.0-x86_64.AppImage', 120684204, '8c67b9dbca2b9fec33ff388a83c81eaf355c0edc3470d3466499ab712025b137'],
+    ['Vast-Setup-1.1.0.exe', 115207992, '5e47ba030852124989250d5aa20e027da46a2d1171c18abfb3af43e77b9b1597'],
+    ['Vast-1.1.0-Portable.exe', 104437112, '0c7623dc3293059c459e06309d2bf87e4043c2cc5be6bd08987f51e4a61f97eb'],
+    ['VastUpdater-1.1.0.exe', 35119829, '02a2c210b22e1f4e183a964c8dc3b5844d873108ba48edc7816ed6e5d6fb3d3e'],
+    ['Vast-1.1.0-x86_64.AppImage', 122488618, '28017f239a6b0e3b10cd0cc9ab4bacd58845d76edeb49c579f8709f6db191f59'],
   ];
   assert.deepEqual(currentRelease.files.map(({ file, bytes, sha256 }) => [file, bytes, sha256]), expectedAssets);
   for (const asset of currentRelease.files) {
-    assert.equal(asset.url, `https://github.com/vstxx/vast-public/releases/download/v0.6.0/${asset.file}`);
+    assert.equal(asset.url, `https://github.com/vstxx/vast-public/releases/download/v1.1.0/${asset.file}`);
     const response = await fetch(asset.url, { method: 'HEAD' });
     assert.equal(response.status, 200, `published asset is unavailable: ${asset.url}`);
     assert.equal(Number(response.headers.get('content-length')), asset.bytes, `published asset size differs: ${asset.url}`);
   }
-  assert.equal(releaseManifest.releases[4].version, '0.4.2');
-  assert.equal(releaseManifest.releases[4].channel, 'Legacy');
-  assert.equal(releaseManifest.releases[5].version, '0.4.1');
+  assert.equal(releaseManifest.releases[5].version, '0.4.2');
   assert.equal(releaseManifest.releases[5].channel, 'Legacy');
-  assert.equal(releaseManifest.releases[6].version, '0.3.0');
+  assert.equal(releaseManifest.releases[6].version, '0.4.1');
   assert.equal(releaseManifest.releases[6].channel, 'Legacy');
-  assert.equal(releaseManifest.releases[6].previousVersion, '0.2.7');
-  assert.match(releaseManifest.releases[6].files[0].url, /vast-public\/releases\/download\/v0\.3\.0/);
-  assert.equal(releaseManifest.releases[6].files[2].file, 'VastUpdater-0.3.0.exe');
-  assert.ok(releaseManifest.releases[6].changelog.length >= 7);
-  const changelog = releaseManifest.releases[6].changelog.flatMap((section) => section.items).join(' ');
+  assert.equal(releaseManifest.releases[7].version, '0.3.0');
+  assert.equal(releaseManifest.releases[7].channel, 'Legacy');
+  assert.equal(releaseManifest.releases[7].previousVersion, '0.2.7');
+  assert.match(releaseManifest.releases[7].files[0].url, /vast-public\/releases\/download\/v0\.3\.0/);
+  assert.equal(releaseManifest.releases[7].files[2].file, 'VastUpdater-0.3.0.exe');
+  assert.ok(releaseManifest.releases[7].changelog.length >= 7);
+  const changelog = releaseManifest.releases[7].changelog.flatMap((section) => section.items).join(' ');
   assert.match(changelog, /workspace session/);
   assert.match(changelog, /PDF Open with/);
   assert.match(changelog, /Corner radius/);
@@ -271,16 +273,16 @@ test('routes to local releases and the complete legal policy set', async () => {
   assert.match(changelog, /Electron 44\.1\.0/);
   assert.match(changelog, /Microsoft Store/);
   assert.match(changelog, /0\.2\.7-to-0\.3\.0/);
-  assert.equal(releaseManifest.releases[7].version, '0.2.7');
-  assert.equal(releaseManifest.releases[7].channel, 'Legacy');
-  assert.match(releaseManifest.releases[7].files[0].url, /vast-public\/releases\/download\/v0\.2\.7/);
-  assert.equal(releaseManifest.releases[8].version, 'Beta 0.2.5');
+  assert.equal(releaseManifest.releases[8].version, '0.2.7');
   assert.equal(releaseManifest.releases[8].channel, 'Legacy');
-  assert.match(releaseManifest.releases[8].files[0].url, /vast-public\/releases\/download\/v0\.2\.5/);
-  assert.equal(releaseManifest.releases[9].version, 'Beta 0.1.5');
-  assert.match(releaseManifest.releases[9].files[0].url, /vast-public\/releases\/download\/public-release-0\.1\.5/);
-  assert.equal(releaseManifest.releases[6].releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v0.3.0');
-  assert.equal(releaseManifest.releases[6].documentationUrl, 'https://docs.vastbrowser.com/releases/0-3-0/');
+  assert.match(releaseManifest.releases[8].files[0].url, /vast-public\/releases\/download\/v0\.2\.7/);
+  assert.equal(releaseManifest.releases[9].version, 'Beta 0.2.5');
+  assert.equal(releaseManifest.releases[9].channel, 'Legacy');
+  assert.match(releaseManifest.releases[9].files[0].url, /vast-public\/releases\/download\/v0\.2\.5/);
+  assert.equal(releaseManifest.releases[10].version, 'Beta 0.1.5');
+  assert.match(releaseManifest.releases[10].files[0].url, /vast-public\/releases\/download\/public-release-0\.1\.5/);
+  assert.equal(releaseManifest.releases[7].releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v0.3.0');
+  assert.equal(releaseManifest.releases[7].documentationUrl, 'https://docs.vastbrowser.com/releases/0-3-0/');
   assert.match(releases, /Download Updater/);
   assert.match(releases, /Download for Linux/);
   assert.match(releases, /detectLinuxDesktop/);

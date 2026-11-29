@@ -1,10 +1,98 @@
 {
   "releases": [
     {
+      "version": "1.1.0",
+      "previousVersion": "0.6.0",
+      "date": "2026-11-29",
+      "channel": "Official",
+      "description": "Vast 1.1.0 brings a built-in password manager, screen sharing with tabs and audio, mouse and keyboard lock, and crash-safe profile storage.",
+      "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v1.1.0",
+      "documentationUrl": "https://docs.vastbrowser.com/releases/1-1-0/",
+      "changelog": [
+        {
+          "title": "What's new",
+          "items": [
+            "Built-in password manager: saves a login once it worked, fills saved accounts from a list the page cannot read, suggests strong passwords, and checks for weak or reused ones. Manage it in vast://passwords.",
+            "Site sign-in and certificates: HTTP and proxy sign-in use a Vast dialog that works with the password manager, and you choose which client certificate a site receives.",
+            "Screen sharing: share a tab with a live preview and its audio, a window or the entire screen. System audio is opt-in on Windows.",
+            "Mouse lock, keyboard lock and full screen on another display for games and remote-desktop sites, each as its own site permission.",
+            "Browser essentials: open local files, Save Page As, View Source, hard reload, history menus on Back and Forward, Copy Link to Highlight, Paste and go, and custom search engines.",
+            "Security: HTTPS-First, Secure DNS and spellcheck. Certificate errors can no longer be bypassed, and tabs show when a site uses your camera, microphone or screen.",
+            "Profile storage in a SQLite database that saves only what changed and survives crashes and power loss."
+          ]
+        },
+        {
+          "title": "Improvements and fixes",
+          "items": [
+            "Opening and closing tabs animates smoothly, without tabs overlapping or jumping, and dragging a tab shows exactly where it will land.",
+            "The moon icon marks only tabs that were unloaded; the tabs you just left stay loaded even when memory is low.",
+            "A redesigned wordmark and New Tab page, with command search and a collapse button at the top of the sidebar.",
+            "Address suggestions stay attached to the address bar, notifications are more compact, and the notes list scrolls on its own."
+          ]
+        },
+        {
+          "title": "Important upgrade information",
+          "items": [
+            "The first launch of 1.1.0 moves your profile into the new database. Tabs, workspaces, bookmarks, history, notes and settings are kept.",
+            "Vast keeps a portable copy, vast-data.json, that 0.6.0 opens if you go back. Changes made in 0.6.0 afterwards are not carried back automatically.",
+            "Installed 0.4.3 and later Direct copies update automatically through stable-v2; Linux AppImages through latest-linux."
+          ]
+        },
+        {
+          "title": "Known limitations",
+          "items": [
+            "On Linux, Vast uses the standard Electron 45.3.4 runtime; full Chrome Web Store compatibility and keyboard lock inside web pages are Windows-only. The Linux password manager needs GNOME Keyring or KWallet.",
+            "Manifest V2 extensions that block web requests stay installed but are not loaded. Adblocker for Vast is not affected.",
+            "The formal password-manager gate is still open: not every website or sign-in workflow is certified."
+          ]
+        }
+      ],
+      "notes": [
+        "Direct installer, Portable executable, and standalone updater are intentionally unsigned. Windows may show Unknown publisher or SmartScreen warnings, and Microsoft Defender may hold the first launch for up to a minute while it scans it. Verify the published SHA-256 checksum before running an executable.",
+        "The Linux AppImage needs no installation: make it executable or open it with Gear Lever. The documentation explains menu integration, updates and the Ubuntu 24.04 sandbox setting.",
+        "The 0.4.2 updater handoff is unreliable. If you use 0.4.2, close Vast and manually run the 1.1.0 setup installer or standalone updater once. Direct 0.4.3 and later installations update automatically through stable-v2.",
+        "Portable installations require the new Portable executable. Microsoft Store uses a separate package, profile, certification, and update channel; it offers 0.5.5 until its 1.1.0 update is certified."
+      ],
+      "files": [
+        {
+          "label": "Download installer",
+          "file": "Vast-Setup-1.1.0.exe",
+          "size": "109.87 MiB",
+          "bytes": 115207992,
+          "sha256": "5e47ba030852124989250d5aa20e027da46a2d1171c18abfb3af43e77b9b1597",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v1.1.0/Vast-Setup-1.1.0.exe"
+        },
+        {
+          "label": "Download portable",
+          "file": "Vast-1.1.0-Portable.exe",
+          "size": "99.60 MiB",
+          "bytes": 104437112,
+          "sha256": "0c7623dc3293059c459e06309d2bf87e4043c2cc5be6bd08987f51e4a61f97eb",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v1.1.0/Vast-1.1.0-Portable.exe"
+        },
+        {
+          "label": "Download updater",
+          "file": "VastUpdater-1.1.0.exe",
+          "size": "33.49 MiB",
+          "bytes": 35119829,
+          "sha256": "02a2c210b22e1f4e183a964c8dc3b5844d873108ba48edc7816ed6e5d6fb3d3e",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v1.1.0/VastUpdater-1.1.0.exe"
+        },
+        {
+          "label": "Download for Linux",
+          "file": "Vast-1.1.0-x86_64.AppImage",
+          "size": "116.81 MiB",
+          "bytes": 122488618,
+          "sha256": "28017f239a6b0e3b10cd0cc9ab4bacd58845d76edeb49c579f8709f6db191f59",
+          "url": "https://github.com/vstxx/vast-public/releases/download/v1.1.0/Vast-1.1.0-x86_64.AppImage"
+        }
+      ]
+    },
+    {
       "version": "0.6.0",
       "previousVersion": "0.5.5",
       "date": "2026-11-19",
-      "channel": "Official",
+      "channel": "Legacy",
       "description": "Vast 0.6.0 comes to Linux, updates the browser engine with the latest security fixes, and makes the installer much smaller.",
       "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v0.6.0",
       "documentationUrl": "https://docs.vastbrowser.com/releases/0-6-0/",
