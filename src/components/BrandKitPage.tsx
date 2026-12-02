@@ -7,6 +7,7 @@ const logos = [
   {
     name: 'Logo on black',
     path: '/logos/vast2.png',
+    thumbnail: '/logos/vast-lockup.png',
     file: 'vast2.png',
     format: 'PNG',
     preview: 'black',
@@ -19,6 +20,7 @@ const logos = [
     format: 'PNG',
     preview: 'dark',
     wide: true,
+    vector: '/logos/vast-wordmark.svg',
   },
   {
     name: 'Vast symbol',
@@ -82,11 +84,14 @@ export default function BrandKitPage() {
             {logos.map((logo) => (
               <article className={`brand-asset${logo.wide ? ' brand-asset--wide' : ''}`} key={logo.path}>
                 <div className={`brand-asset__preview brand-asset__preview--${logo.preview}`}>
-                  <img src={logo.path} alt={logo.name} loading="lazy" />
+                  <img src={'thumbnail' in logo ? logo.thumbnail : logo.path} alt={logo.name} loading="lazy" />
                 </div>
                 <div className="brand-asset__details">
                   <h3>{logo.name}</h3>
-                  <a href={logo.path} download={logo.file}>Download {logo.format}</a>
+                  <div className="brand-asset__downloads">
+                    <a href={logo.path} download={logo.file} aria-label={`Download ${logo.name} as ${logo.format}`}>Download {logo.format}</a>
+                    {'vector' in logo && <a href={logo.vector} download="vast-wordmark.svg" aria-label="Download white wordmark as SVG">SVG</a>}
+                  </div>
                 </div>
               </article>
             ))}

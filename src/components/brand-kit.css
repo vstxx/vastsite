@@ -91,6 +91,21 @@
   object-fit: contain;
 }
 
+.brand-asset__preview--dark img {
+  max-width: 64%;
+}
+
+.brand-asset--wide .brand-asset__preview--black img {
+  max-width: 80%;
+}
+
+.brand-asset__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 12px;
+}
+
 .brand-asset__details {
   min-height: 76px;
   display: flex;

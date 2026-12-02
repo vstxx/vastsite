@@ -25,8 +25,8 @@ test('uses the Vast icon and concise browser title', async () => {
   assert.match(html, /<title>Vast Browser<\/title>/);
   assert.doesNotMatch(html, /rel="canonical"/);
   assert.match(html, /property="og:url" content="https:\/\/vastbrowser\.com\//);
-  assert.match(html, /property="og:image" content="https:\/\/vastbrowser\.com\/logos\/vast2\.png"/);
-  assert.match(html, /name="twitter:image" content="https:\/\/vastbrowser\.com\/logos\/vast2\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/vastbrowser\.com\/logos\/vast2\.png\?v=2"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/vastbrowser\.com\/logos\/vast2\.png\?v=2"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
 });
 

@@ -264,10 +264,12 @@ export default function BrowserMockup() {
         }}
       >
         <img
-          src="/logos/vast.png"
+          src="/logos/vast-wordmark.svg"
           alt="Vast"
+          width={1358}
+          height={203}
           style={{
-            height: 'clamp(22px, 2.7vw, 32px)',
+            height: 'clamp(18px, 2.7vw, 28px)',
             width: 'auto',
             objectFit: 'contain',
             opacity: 0.92,
