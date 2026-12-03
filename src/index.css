@@ -405,17 +405,55 @@ button {
 
 .film {
   position: relative;
+  display: grid;
   width: min(100%, 1760px);
+  padding: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 8px;
   background: #000;
+  cursor: pointer;
+}
+
+.film:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.film:focus-visible {
+  outline: 2px solid #f4f2f8;
+  outline-offset: 3px;
 }
 
 .film__image {
   display: block;
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
+}
+
+.film__image--dim {
+  opacity: 0;
+}
+
+.film[aria-pressed='true'] .film__image--dim {
+  opacity: 1;
+}
+
+.film__theme {
+  position: absolute;
+  inset: auto clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px) auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 62px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  background: #151515;
+  color: #e4e4e4;
+  font-size: 12px;
+  line-height: 1.25;
 }
 
 .why {

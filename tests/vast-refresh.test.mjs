@@ -62,16 +62,20 @@ test('presents the verified benchmark figures transparently', async () => {
   assert.doesNotMatch(perf, /perf__note|perf__foot/);
 });
 
-test('shows the Vast screenshot without loading or animating a video', async () => {
+test('switches between matching Dark and Dim Vast screenshots', async () => {
   const [video, css] = await Promise.all([
     read('src/components/SceneVideo.tsx'),
     read('src/index.css'),
   ]);
 
   assert.match(video, /<img/);
-  assert.match(video, /src="\/images\/vast-browser\.png\?v=2"/);
+  assert.match(video, /src="\/images\/vast-browser\.png\?v=3"/);
+  assert.match(video, /src="\/images\/vast-browser-dim\.png"/);
+  assert.match(video, /<button[\s\S]+aria-pressed=\{dim\}/);
   assert.doesNotMatch(video, /<video|useScroll|promotional video coming soon™/);
-  await access(new URL('../public/images/vast-browser.png', import.meta.url));
+  await Promise.all(['vast-browser.png', 'vast-browser-dim.png'].map((file) =>
+    access(new URL(`../public/images/${file}`, import.meta.url))
+  ));
   assert.match(css, /\.film\s*\{[\s\S]*border-radius:/);
   assert.doesNotMatch(css.match(/\.film\s*\{[^}]*\}/)?.[0] ?? '', /backdrop-filter|will-change/);
 });
