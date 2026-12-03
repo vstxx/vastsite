@@ -29,7 +29,7 @@ export default function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? ' is-visible' : ''}`}>
       <a className="site-header__brand" href="/" aria-label="Vast Browser">
-        <img className="site-header__logo" src="/logos/vast-lockup.png" alt="" width="1409" height="240" />
+        <img className="site-header__logo" src="/logos/vast-lockup.png?v=2" alt="" width="1409" height="240" />
       </a>
       <nav className="site-header__links" aria-label="Primary">
         <a href="/releases">Releases</a>

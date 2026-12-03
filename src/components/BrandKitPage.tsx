@@ -6,8 +6,8 @@ import './brand-kit.css';
 const logos = [
   {
     name: 'Logo on black',
-    path: '/logos/vast2.png',
-    thumbnail: '/logos/vast-lockup.png',
+    path: '/logos/vast2.png?v=2',
+    thumbnail: '/logos/vast-lockup.png?v=2',
     file: 'vast2.png',
     format: 'PNG',
     preview: 'black',
@@ -15,7 +15,7 @@ const logos = [
   },
   {
     name: 'White wordmark',
-    path: '/logos/vast.png',
+    path: '/logos/vast.png?v=2',
     file: 'vast.png',
     format: 'PNG',
     preview: 'dark',

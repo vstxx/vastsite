@@ -44,7 +44,7 @@ test('opens with the word-by-word headline and download/explore actions', async 
   assert.match(hero, /href="#performance"[^>]*>[\s\S]*?<ArrowDown[\s\S]*?Explore\s*<\/a>/);
   assert.match(hero, /scrollIntoView/);
   assert.doesNotMatch(hero, /\/logos\/vast\.png/);
-  assert.match(header, /src="\/logos\/vast-lockup\.png"/);
+  assert.match(header, /src="\/logos\/vast-lockup\.png\?v=2"/);
   assert.match(css, /\.hero__actions\s*\{[^}]*height: 40px/);
   assert.match(css, /\.hero__ambient[\s\S]*animation: ambient-drift 12s/);
 });
@@ -69,7 +69,7 @@ test('shows the Vast screenshot without loading or animating a video', async () 
   ]);
 
   assert.match(video, /<img/);
-  assert.match(video, /src="\/images\/vast-browser\.png"/);
+  assert.match(video, /src="\/images\/vast-browser\.png\?v=2"/);
   assert.doesNotMatch(video, /<video|useScroll|promotional video coming soon™/);
   await access(new URL('../public/images/vast-browser.png', import.meta.url));
   assert.match(css, /\.film\s*\{[\s\S]*border-radius:/);
