@@ -220,6 +220,8 @@ test('routes to local releases and the complete legal policy set', async () => {
   assert.ok(Date.parse(currentRelease.date) > Date.parse(release110.date));
   assert.equal(currentRelease.releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v1.2.4');
   assert.equal(currentRelease.documentationUrl, 'https://docs.vastbrowser.com/releases/1-2-4/');
+  const siteMap = await read('public/sitemap/index.html');
+  assert.ok(siteMap.includes(`href="${currentRelease.documentationUrl}"`));
   assert.deepEqual(currentRelease.files.map(asset => asset.file), [
     'Vast-Setup-1.2.4.exe', 'Vast-1.2.4-Portable.exe', 'VastUpdater-1.2.4.exe', 'Vast-1.2.4-x86_64.AppImage',
   ]);

@@ -111,7 +111,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
             );
           })}
         </div>
-        {kind === 'legal' && <nav className="legal-links" aria-label="Legal resources"><a href="/privacy">Privacy Notice</a><a href="/terms">Terms of Use</a><a href="/support">Support</a><a href="https://docs.vastbrowser.com/security/" rel="noreferrer">Security documentation</a></nav>}
+        {kind === 'legal' && <nav className="legal-links" aria-label="Legal resources"><a href="/privacy">Privacy Notice</a><a href="/terms">Terms of Use</a><a href="/support">Support</a><a href="https://docs.vastbrowser.com/privacy/privacy-and-security/" rel="noreferrer">Security documentation</a></nav>}
       </main>
       <SiteFooter />
     </div>
