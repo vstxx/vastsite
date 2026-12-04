@@ -5,52 +5,47 @@
       "previousVersion": "1.1.0",
       "date": "2026-12-04",
       "channel": "Official",
-      "description": "Vast 1.2.4 adds browsing-data controls, per-workspace history, native updates on quit and the opt-in Agentic Use feature.",
+      "description": "Clear browsing data on demand or when you quit, choose how each workspace records history, and use a password-manager extension for website logins.",
       "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v1.2.4",
       "documentationUrl": "https://docs.vastbrowser.com/releases/1-2-4/",
       "changelog": [
         {
-          "title": "What's new",
+          "title": "Browsing data and history",
           "items": [
-            "Website passwords. Use a password-manager extension such as Bitwarden, Proton Pass or iCloud Passwords for website forms. Vast still remembers HTTP Basic and Digest credentials entered in its own sign-in dialog. Manage those in Settings > Security. Website passwords saved by 1.1.0 can be exported to CSV from the same section before you delete them from Vast.",
-            "Delete browsing data. Open it in Settings > Privacy or from the command palette. Choose a time range and delete history, download records, Site Memory, session snapshots, recently closed tabs, cookies, site storage, cache or site permissions across your workspaces. Matching data is removed from Vast backups and recovery copies. Extension data, bookmarks, saved sign-ins and downloaded files are kept.",
-            "Clear when Vast closes. Choose the data to clear on every exit. After a crash, Vast clears it before restoring tabs on the next launch. If you previously enabled clearing cookies on exit, cookies, site storage and cache are selected automatically.",
-            "Workspace history. Each workspace can record visits, pause recording or show a generated cover history. Cover history supports three routines, English and Polish, and 7-, 14- or 30-day ranges. When you resume recording, the workspace shows its saved visits again.",
-            "Windows updates. A prepared Direct update installs when you quit. Restart to update opens Vast again after installation. If Windows or another Vast process blocks the update, Vast keeps the prepared files and retries on a later close. The Windows updater uses native executables.",
-            "Extension catalog. This release includes updated packages for Adblocker for Vast, Translator for Vast, Bitwarden and Proton Pass, and Hub support for the iCloud Passwords listing. Translator improves page and selection translation and model storage. Adblocker updates its engine and bundled filter lists. Catalog availability depends on the Hub deployment.",
-            "Agentic Use in Vast Labs. This opt-in feature lets a local agent request access to browser tabs and supported Vast features through the bundled command-line tool. Approve access in Vast and end the session from the browser controls.",
-            "Browser engine. Windows uses Electron 45.5.0 and Chromium 156.0.8078.109 with Vast’s runtime patches. This includes upstream security fixes since the 1.1.0 runtime."
+            "Open Delete browsing data in Settings → Privacy or the command palette. Clear selected data across workspaces and recovery copies, including download records and Site Memory. Vast keeps downloaded files, bookmarks, saved sign-ins and extension data. Cookies, site storage, cache and site permissions can only be cleared for all time. Deleting a history entry removes every recorded visit to that address in its workspace.",
+            "Use Clear when Vast closes to clear selected data on every exit. After a crash, Vast clears it before restoring tabs. If you already cleared cookies on exit, Vast selects cookies, site storage and cache for you.",
+            "Each workspace can record visits, pause recording or show Cover history. Cover history displays generated visits in the local History panel while keeping your saved visits. Choose from three routines in English or Polish for 7, 14 or 30 days. Sites and networks can still see your activity."
           ]
         },
         {
-          "title": "Improvements and fixes",
+          "title": "Browsing and downloads",
           "items": [
-            "Address bar and bookmarks. Suggestions weigh visit frequency and recency, including history imported from Chrome, Edge, Brave, Opera, Vivaldi and Firefox. Bookmarks open in the current tab on an ordinary click. The bookmarks bar defaults to the New Tab page in new profiles.",
-            "Downloads and PDFs. Choose a download folder or ask where to save each file. Downloads from pages, media menus and the PDF viewer use the same settings. The download list reflects changes to saved files and keeps a separate record of each download.",
-            "Appearance and responsiveness. Vast reduces idle CPU use and does less work as you type in the address bar. Settings, dropdowns, tab loading, New Tab backgrounds and notifications behave more consistently. New profiles use the updated dark appearance and start with Standard motion.",
-            "Extension updates. Checks account for time spent asleep. Updates awaiting permission approval remain pending through offline checks. If an update fails to activate, Vast tries to restore the previous version from a verified copy. Use Check for updates to retry the failed version."
+            "Address bar suggestions rank sites by how often and how recently you visited, including visits imported from other browsers. A regular click opens bookmarks in the current tab. In new profiles, the bookmarks bar appears on the New Tab page by default.",
+            "Set a download folder or have Vast ask where to save each file. Pages, media menus and the PDF viewer use the same settings. The download list keeps each download as a separate entry and reflects changes to saved files.",
+            "Vast uses less CPU when idle and does less work while you type in the address bar. This release also improves dropdowns, tab loading, New Tab backgrounds and notifications. New profiles start with the updated dark appearance and Standard motion."
           ]
         },
         {
-          "title": "Important upgrade information",
+          "title": "Extensions and Vast Labs",
           "items": [
-            "Your existing profile carries over, including tabs, workspaces, bookmarks, history, notes and extensions. Before deleting passwords saved by 1.1.0, export them from Settings > Security and import them into your extension. Cover history changes what appears in Vast’s history panel. Saved visits are kept, and sites and networks can still observe activity.",
-            "Installed Windows Direct copies from 0.4.3 onward use stable-v2.yml. Exit Vast to apply a prepared update, or choose Restart to update to reopen it.",
-            "Linux AppImages use latest-linux.yml. Portable users replace the executable. Microsoft Store has its own certification and update channel."
+            "Adblocker for Vast has an updated engine and filter lists. Translator for Vast improves page and selection translation and model storage. This release also includes updated Bitwarden and Proton Pass packages and support for the iCloud Passwords listing.",
+            "Extension update checks account for time spent asleep and keep permission requests pending while offline. If an update fails to activate, Vast tries to restore the previous version. Use Check for updates to retry.",
+            "Agentic Use in Vast Labs lets a local agent request access to tabs and supported browser features through the bundled command-line tool. Enable it yourself, approve access in Vast and end the session from the browser controls."
           ]
         },
         {
-          "title": "Known limitations",
+          "title": "Windows updates and compatibility",
           "items": [
-            "Cookies, site storage and cache can only be cleared for all time. History keeps one entry per address in each workspace. If that entry matches the selected time range, all visits recorded under it are deleted.",
-            "Older Manifest V2 extensions that block web requests remain installed but may need to be replaced with Manifest V3 versions to run on the current engine. On Linux, Vast uses standard Electron. The patched extension runtime and Video & Audio are available on Windows. The Windows key is blocked during full-screen keyboard lock and is not passed to the page.",
-            "The exhaustive formal password-manager gate is still open."
+            "On direct Windows installs, a ready update installs when you quit. Choose Restart to update to reopen Vast afterward. If the update is blocked, Vast keeps it and retries on a later close.",
+            "Windows moves to Electron 45.5.0 and Chromium 156.0.8078.109 for upstream security fixes. During full-screen keyboard lock, Vast blocks the Windows key.",
+            "Use Manifest V3 versions of older extensions that block web requests. Password-manager compatibility varies by extension and sign-in workflow. The patched extension runtime and Video & Audio are Windows-only."
           ]
         }
       ],
       "notes": [
-        "Windows Direct installer, Portable and standalone updater are intentionally unsigned. Windows may show Unknown publisher or SmartScreen warnings. Verify the SHA-256 checksum before running a download.",
-        "Vast 0.4.2 users need one manual upgrade with the Windows installer or standalone updater. Its legacy update feed remains pinned."
+        "Moving from 1.1.0? Your profile carries over. For passwords saved from website forms, go to Settings → Security, export them to CSV, and import the file into a password-manager extension. Delete the unencrypted CSV after importing it. Vast still manages HTTP Basic and Digest sign-ins in its own dialog.",
+        "The Windows installer, Portable executable and standalone updater are unsigned. Windows may show Unknown publisher or a SmartScreen warning. Check the published SHA-256 before running a download.",
+        "Direct Windows installs from 0.4.3 onward can update automatically. On 0.4.2, run the installer or standalone updater once for a manual upgrade. For Portable, replace the executable. Writable Linux AppImages update in place. Microsoft Store manages its own updates."
       ],
       "files": [
         {
@@ -92,53 +87,47 @@
       "previousVersion": "0.6.0",
       "date": "2026-11-29",
       "channel": "Legacy",
-      "description": "Vast 1.1.0 brings a built-in password manager, screen sharing with tabs and audio, mouse and keyboard lock, and crash-safe profile storage.",
+      "description": "Vast 1.1.0 added a built-in password manager, tab sharing with audio, and more reliable profile storage.",
       "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v1.1.0",
       "documentationUrl": "https://docs.vastbrowser.com/releases/1-1-0/",
       "changelog": [
         {
-          "title": "What's new",
+          "title": "Passwords and site security",
           "items": [
-            "Built-in password manager: saves a login once it worked, fills saved accounts from a list the page cannot read, suggests strong passwords, and checks for weak or reused ones. Manage it in vast://passwords.",
-            "Site sign-in and certificates: HTTP and proxy sign-in use a Vast dialog that works with the password manager, and you choose which client certificate a site receives.",
-            "Screen sharing: share a tab with a live preview and its audio, a window or the entire screen. System audio is opt-in on Windows.",
-            "Mouse lock, keyboard lock and full screen on another display for games and remote-desktop sites, each as its own site permission.",
-            "Browser essentials: open local files, Save Page As, View Source, hard reload, history menus on Back and Forward, Copy Link to Highlight, Paste and go, and custom search engines.",
-            "Security: HTTPS-First, Secure DNS and spellcheck. Certificate errors can no longer be bypassed, and tabs show when a site uses your camera, microphone or screen.",
-            "Profile storage in a SQLite database that saves only what changed and survives crashes and power loss."
+            "In 1.1.0, Vast offers to save website logins after a successful sign-in, fill a saved account and suggest strong passwords. Open vast://passwords to manage saved logins, import or export CSV, and check for weak or reused passwords.",
+            "HTTP and proxy sign-ins open a Vast dialog that can use saved credentials. When a site requests a client certificate, Vast asks you which one to send.",
+            "Vast adds HTTPS-First and Secure DNS, blocks pages with certificate errors, and shows camera, microphone and screen sharing on the tab. Use Stop on the tab to end sharing."
           ]
         },
         {
-          "title": "Improvements and fixes",
+          "title": "Sharing, tabs and navigation",
           "items": [
-            "Opening and closing tabs animates smoothly, without tabs overlapping or jumping, and dragging a tab shows exactly where it will land.",
-            "The moon icon marks only tabs that were unloaded; the tabs you just left stay loaded even when memory is low.",
-            "A redesigned wordmark and New Tab page, with command search and a collapse button at the top of the sidebar.",
-            "Address suggestions stay attached to the address bar, notifications are more compact, and the notes list scrolls on its own."
+            "Share a tab, a window or your entire screen. The picker previews the tab and can share its audio. On Windows, you can choose to include system audio.",
+            "Games and remote-desktop sites can request mouse lock, keyboard lock or full screen on another display. Press Esc to release the mouse. Hold Esc to leave a keyboard-locked full screen.",
+            "Open local files with Ctrl+O or drop them onto the address bar or tab strip. Vast adds Save Page As, View Source, hard reload, Copy Link to Highlight, Paste and go, and custom search engines. Back and Forward menus show page history, which now survives restart.",
+            "Vast adds spellcheck, saves PDF form edits and lets sites warn you before you leave with unsaved changes. USB, HID, serial, Bluetooth and passkey requests open a chooser.",
+            "Dragging a tab shows where it will land. Tab animations avoid jumps and overlaps, and the moon icon marks tabs that will reload when reopened. Recently used tabs stay loaded longer under memory pressure.",
+            "The redesigned New Tab page comes with a new wordmark. Command search and the collapse button move to the top of the sidebar. Address suggestions stay attached to the address bar, notifications are smaller, and the notes list scrolls independently."
           ]
         },
         {
-          "title": "Important upgrade information",
+          "title": "Profile storage",
           "items": [
-            "The first launch of 1.1.0 moves your profile into the new database. Tabs, workspaces, bookmarks, history, notes and settings are kept.",
-            "Vast keeps a portable copy, vast-data.json, that 0.6.0 opens if you go back. Changes made in 0.6.0 afterwards are not carried back automatically.",
-            "Installed 0.4.3 and later Direct copies update automatically through stable-v2; Linux AppImages through latest-linux."
+            "Vast now saves profile changes to a SQLite database for better crash recovery. Your tabs, workspaces, bookmarks, history, notes and settings carry over on first launch. Imports and exports run in the background with progress and a cancel option."
           ]
         },
         {
-          "title": "Known limitations",
+          "title": "Platform and extension support",
           "items": [
-            "On Linux, Vast uses the standard Electron 45.3.4 runtime; full Chrome Web Store compatibility and keyboard lock inside web pages are Windows-only. The Linux password manager needs GNOME Keyring or KWallet.",
-            "Manifest V2 extensions that block web requests stay installed but are not loaded. Adblocker for Vast is not affected.",
-            "The formal password-manager gate is still open: not every website or sign-in workflow is certified."
+            "Linux uses standard Electron 45.3.4 and needs GNOME Keyring or KWallet for the password manager. The patched extension runtime, keyboard lock in pages and Video & Audio are Windows-only.",
+            "Vast skips loading older Manifest V2 extensions that block web requests. Use a Manifest V3 version where available. Adblocker for Vast still works. Password-manager compatibility varies by website and sign-in workflow."
           ]
         }
       ],
       "notes": [
-        "Direct installer, Portable executable, and standalone updater are intentionally unsigned. Windows may show Unknown publisher or SmartScreen warnings, and Microsoft Defender may hold the first launch for up to a minute while it scans it. Verify the published SHA-256 checksum before running an executable.",
-        "The Linux AppImage needs no installation: make it executable or open it with Gear Lever. The documentation explains menu integration, updates and the Ubuntu 24.04 sandbox setting.",
-        "The 0.4.2 updater handoff is unreliable. If you use 0.4.2, close Vast and manually run the 1.1.0 setup installer or standalone updater once. Direct 0.4.3 and later installations update automatically through stable-v2.",
-        "Portable installations require the new Portable executable. Microsoft Store uses a separate package, profile, certification, and update channel; it offers 0.5.5 until its 1.1.0 update is certified."
+        "If you go back to 0.6.0, it opens the vast-data.json copy that 1.1.0 refreshes on normal exit. To bring later changes back into 1.1.0, export them from 0.6.0 and import them in 1.1.0.",
+        "The Windows installer, Portable executable and standalone updater are unsigned. Windows may show Unknown publisher or a SmartScreen warning. Check the published SHA-256 before running a download.",
+        "Direct Windows installs from 0.4.3 onward can update automatically. On 0.4.2, run the installer or standalone updater once for a manual upgrade. Replace the Portable executable to update it. On Linux, make the AppImage executable or open it with Gear Lever. Microsoft Store uses a separate update channel."
       ],
       "files": [
         {
@@ -180,53 +169,41 @@
       "previousVersion": "0.5.5",
       "date": "2026-11-19",
       "channel": "Legacy",
-      "description": "Vast 0.6.0 comes to Linux, updates the browser engine with the latest security fixes, and makes the installer much smaller.",
+      "description": "Vast 0.6.0 brought the browser to Linux and cut the Windows installer from 311 MiB to 109 MiB by making Video & Audio a separate download.",
       "releaseUrl": "https://github.com/vstxx/vast-public/releases/tag/v0.6.0",
       "documentationUrl": "https://docs.vastbrowser.com/releases/0-6-0/",
       "changelog": [
         {
-          "title": "What's new",
+          "title": "Linux, Video & Audio, and translation",
           "items": [
-            "Vast for Linux: a 64-bit AppImage that runs on recent distributions without FUSE 2 and updates itself in place.",
-            "Security update of the browser engine: patched Electron 45.3.4 with Chromium 156.0.8078.100 and the upstream fixes for Chromium, V8, ANGLE, Dawn and Skia.",
-            "Video & Audio is a separate download, so the Windows installer shrinks from 311 MiB to 109 MiB. Download & Install fetches the signed module once and verifies it.",
-            "Translator for Vast is available in the Extensions Hub: translate pages, selections and words on your device, offline after a one-time model download.",
-            "History: remove a single page, every page from a site, the current search results or a time range, and undo each deletion.",
-            "Command palette: accent-insensitive multi-word search across all history and bookmarks, @tabs, @history, @bookmarks, @notes and > scopes, and Shift+Delete to remove a history entry.",
-            "A Motion setting with Off, Standard and Enhanced levels, and Notes panels you can hide to give the editor the full width."
+            "The 64-bit Linux AppImage runs on recent distributions without FUSE 2 and updates in place when Vast can write to the file and its folder.",
+            "On Windows, open Video & Audio and choose Download & Install to get the signed module. Vast verifies it before installation and keeps your existing jobs, settings and media.",
+            "Get Translator for Vast from the Extensions Hub to translate pages, selections or individual words on your device. Translation works offline after the first model download."
           ]
         },
         {
-          "title": "Improvements and fixes",
+          "title": "History, search and setup",
           "items": [
-            "The address bar again updates when you follow a link or go back or forward (a regression in 0.5.5).",
-            "Onboarding appears only once, with a Skip setup link and Settings > Data > Run setup again.",
-            "Extension entries in the Chromium right-click menu appear in Vast's page menu, and iCloud Passwords no longer leaves its AutoFill box stuck next to login fields.",
-            "Standard fingerprinting protection reports your real CPU core count, so sites that split work across workers run faster. Strict and Maximum still hide it."
+            "Delete a page, all pages from a site, your current search results or visits within a time range. You can undo each deletion. Sites that frequently update the current URL keep their place without crowding other visits out of history.",
+            "The command palette searches all history and bookmarks with multiple words and ignores accents. Use @tabs, @history, @bookmarks, @notes or > to narrow the results. Press Shift+Delete to remove a history entry.",
+            "The address bar updates again when you follow a link or go back or forward, fixing a 0.5.5 regression. Setup opens once and offers Skip setup. To reopen it, go to Settings → Data → Run setup again.",
+            "Set Motion to Off, Standard or Enhanced. In Notes, hide the list and details panel to give the editor the full width."
           ]
         },
         {
-          "title": "Important upgrade information",
+          "title": "Security, performance and extensions",
           "items": [
-            "Direct installations on 0.4.3 or later, including 0.5.0 and 0.5.5, update automatically through the stable update channel. Users on 0.4.2 must run the 0.6.0 setup installer or standalone updater once; their browser profile is preserved.",
-            "If you use Video & Audio, open it once after the update and choose Download & Install. Your jobs, settings and media are kept.",
-            "Portable users should download the new Portable executable. Linux AppImages update themselves when Vast can write to the AppImage and its folder. Microsoft Store uses a separate release and update process; it still offers 0.5.5."
-          ]
-        },
-        {
-          "title": "Known limitations",
-          "items": [
-            "On Linux, Vast uses the standard Electron runtime: the patched runtime that gives extensions such as password managers full Chrome Web Store compatibility is Windows-only for now, and Video & Audio is not available.",
-            "Manifest V2 extensions that block web requests stay installed but are not loaded on the current browser engine. Adblocker for Vast is not affected. Extensions are unavailable in private or ephemeral workspaces.",
-            "Extension and external password-manager compatibility varies. Basic password-manager canaries passed, but this is not a universal compatibility certification."
+            "Electron 45.3.4 and Chromium 156.0.8078.100 bring browser engine security fixes. Standard fingerprinting protection exposes the actual CPU core count so sites can use more workers. Strict and Maximum continue to hide it.",
+            "Extensions can add items to Vast’s page menu. The iCloud Passwords AutoFill prompt now clears from login fields.",
+            "Linux uses standard Electron. The patched extension runtime and Video & Audio are Windows-only. Extension and password-manager compatibility varies, and private or ephemeral workspaces run without extensions.",
+            "Vast skips loading older Manifest V2 extensions that block web requests. Use a Manifest V3 version where available. Adblocker for Vast still works."
           ]
         }
       ],
       "notes": [
-        "Direct installer, Portable executable, and standalone updater are intentionally unsigned. Windows may show Unknown publisher or SmartScreen warnings, and Microsoft Defender may hold the first launch for up to a minute while it scans it. Verify the published SHA-256 checksum before running an executable.",
-        "The Linux AppImage needs no installation: make it executable or open it with Gear Lever. The documentation explains menu integration, updates and the Ubuntu 24.04 sandbox setting.",
-        "The 0.4.2 updater handoff is unreliable. If you use 0.4.2, close Vast and manually run the 0.6.0 setup installer or standalone updater once. Direct 0.4.3 and later installations update automatically through stable-v2.",
-        "Portable installations require the new Portable executable. Microsoft Store uses a separate package, profile, certification, and update channel; Vast 0.6.0 is not in Microsoft Store yet, which continues to offer 0.5.5."
+        "To open the Linux AppImage, make it executable or use Gear Lever. The release guide covers desktop menu integration and the Ubuntu 24.04 sandbox setting.",
+        "The Windows installer, Portable executable and standalone updater are unsigned. Windows may show Unknown publisher or a SmartScreen warning. Check the published SHA-256 before running a download.",
+        "Direct Windows installs from 0.4.3 onward can update automatically. On 0.4.2, run the installer or standalone updater once for a manual upgrade. Replace the Portable executable to update it. The Microsoft Store version stayed at 0.5.5 when 0.6.0 shipped."
       ],
       "files": [
         {

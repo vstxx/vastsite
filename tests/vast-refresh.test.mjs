@@ -245,8 +245,11 @@ test('routes to local releases and the complete legal policy set', async () => {
   assert.equal(release110.releaseUrl, 'https://github.com/vstxx/vast-public/releases/tag/v1.1.0');
   assert.equal(release110.documentationUrl, 'https://docs.vastbrowser.com/releases/1-1-0/');
   assert.deepEqual(release110.changelog.map((section) => section.title), [
-    "What's new", 'Improvements and fixes', 'Important upgrade information', 'Known limitations',
+    'Passwords and site security', 'Sharing, tabs and navigation', 'Profile storage', 'Platform and extension support',
   ]);
+  for (const release of [currentRelease, release110, previousRelease]) {
+    assert.ok(release.changelog.flatMap((section) => section.items).length <= 12, `Changelog is collapsed for ${release.version}`);
+  }
   assert.match(release110.notes.join(' '), /unsigned/i);
   assert.match(release110.notes.join(' '), /Store.*separate/i);
   assert.match(release110.notes.join(' '), /0\.4\.2.*manual/i);
